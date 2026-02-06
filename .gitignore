@@ -1,0 +1,55 @@
+# YOLO model weights - ignore all
+*.pt
+
+# Keep only the best trained model
+!runs/detect/train7/weights/best.pt
+
+# Ignore all runs except the specific path to best.pt
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/train7/
+runs/detect/train7/*
+!runs/detect/train7/weights/
+runs/detect/train7/weights/*
+!runs/detect/train7/weights/best.pt
+
+# Training/validation data (images are large)
+data/images/
+data/labels/
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints

@@ -1,0 +1,173 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(
+      135deg, 
+      #0f172a,
+      #1e293b,
+      #334155,
+      #1e40af
+  );
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  min-height: 100vh;
+  color: #e2e8f0;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.125);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.17);
+}
+
+.btn-primary {
+  transition: all 0.3s ease;
+  background: linear-gradient(to right, #3b82f6, #6366f1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 17px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: rgba(31, 41, 55, 0.7);
+}
+
+.detection-box {
+  position: absolute;
+  transform-origin: top left;
+  pointer-events: auto;
+  border-width: 3px !important;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.detection-box:hover {
+  cursor: pointer;
+  opacity: 0.9 !important;
+  transform: scale(1.02);
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.detection-box.on {
+  border-color: rgb(34, 197, 94) !important;
+  background-color: rgba(34, 197, 94, 0.4) !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.detection-box.off {
+  border-color: rgb(239, 68, 68) !important;
+  background-color: rgba(239, 68, 68, 0.4) !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.detection-box.on:hover {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.7) !important;
+  border-color: rgb(34, 197, 94) !important;
+  background-color: rgba(34, 197, 94, 0.6) !important;
+}
+
+.detection-box.off:hover {
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.7) !important;
+  border-color: rgb(239, 68, 68) !important;
+  background-color: rgba(239, 68, 68, 0.6) !important;
+}
+
+.detection-label {
+  position: absolute;
+  top: -35px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  font-weight: 600;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.detection-box:hover .detection-label {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
+.detection-box.camera .detection-label {
+  display: block;
+  opacity: 0.9;
+  background: rgba(0, 0, 0, 0.95);
+  transform: translateY(-5px);
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+#videoFeed, #uploadedImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detection-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.detection-box {
+  pointer-events: auto;
+}
+
+.detection-box.camera {
+  opacity: 0.8;
+  border-width: 4px !important;
+}
+
+.detection-box.camera.on {
+  border-color: rgb(34, 197, 94) !important;
+  background-color: rgba(34, 197, 94, 0.4) !important;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+}
+
+.detection-box.camera.off {
+  border-color: rgb(239, 68, 68) !important;
+  background-color: rgba(239, 68, 68, 0.4) !important;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s forwards;
+}

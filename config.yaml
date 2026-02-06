@@ -1,0 +1,8 @@
+path: G:\MonitorDetection\data
+train: images/train
+val: images/val
+
+nc: 2
+names:
+  0: off
+  1: on
